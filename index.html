@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тумбочка у кровати — для тебя</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#152426;
+    --bg-panel:#1e3438;
+    --bg-panel-2:#25403f;
+    --accent-amber:#f0a860;
+    --accent-amber-dim:#c98a4f;
+    --accent-rose:#e8899c;
+    --accent-sage:#8fbf95;
+    --text-cream:#f2e8d5;
+    --text-muted:#9fb6b3;
+    --line:#33504f;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse 700px 400px at 50% 0%, rgba(240,168,96,0.14), transparent 60%),
+      var(--bg-deep);
+    color:var(--text-cream);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .label{
+    font-family:'Space Mono',monospace;
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    font-size:12px;
+    color:var(--accent-amber);
+  }
+  h1,h2,h3{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    margin:0;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 24px;}
+
+  /* HERO — lamp on the nightstand */
+  .hero{
+    padding:64px 0 40px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .lamp{
+    width:150px;
+    height:150px;
+    margin:0 auto 8px;
+    position:relative;
+  }
+  .lamp svg{width:100%;height:100%;filter:drop-shadow(0 0 40px rgba(240,168,96,0.45));}
+  .glow{
+    position:absolute;
+    top:-40px;left:50%;
+    transform:translateX(-50%);
+    width:420px;height:420px;
+    background:radial-gradient(circle, rgba(240,168,96,0.22), transparent 65%);
+    pointer-events:none;
+    animation:breathe 5s ease-in-out infinite;
+  }
+  @keyframes breathe{
+    0%,100%{opacity:0.7; transform:translateX(-50%) scale(1);}
+    50%{opacity:1; transform:translateX(-50%) scale(1.06);}
+  }
+  .hero h1{
+    font-size:clamp(32px,6vw,50px);
+    line-height:1.15;
+    letter-spacing:-0.01em;
+    margin-top:12px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--accent-amber);
+  }
+  .hero p{
+    color:var(--text-muted);
+    font-size:16px;
+    max-width:440px;
+    margin:14px auto 0;
+    line-height:1.6;
+  }
+
+  section{padding:34px 0;border-top:1px solid var(--line);}
+  .section-head{margin-bottom:18px;}
+  .section-head .label{display:block;margin-bottom:6px;}
+  .section-head h2{font-size:26px;color:var(--text-cream);}
+  .section-head .sub{color:var(--text-muted);font-size:14px;margin-top:6px;}
+
+  .card{
+    background:linear-gradient(180deg, var(--bg-panel), var(--bg-panel-2));
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:26px;
+  }
+
+  button{
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:14px;
+    border:none;
+    border-radius:9px;
+    padding:11px 20px;
+    cursor:pointer;
+    transition:transform .15s ease, opacity .15s ease;
+  }
+  button:active{transform:scale(0.97);}
+  .btn-amber{background:var(--accent-amber);color:#20302f;}
+  .btn-amber:hover{opacity:0.9;}
+  .btn-ghost{background:transparent;color:var(--text-cream);border:1px solid var(--line);}
+  .btn-ghost:hover{border-color:var(--accent-amber);}
+
+  /* RIDDLES */
+  .riddle-text{font-family:'Fraunces',serif;font-size:20px;line-height:1.5;min-height:70px;}
+  .riddle-answer{
+    margin-top:14px;
+    color:var(--accent-sage);
+    font-size:15px;
+    display:none;
+  }
+  .riddle-answer.show{display:block;}
+  .row-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;}
+  .task-note{
+    color:var(--accent-rose);
+    font-size:13px;
+    margin-top:14px;
+    line-height:1.5;
+  }
+  .riddle-count{color:var(--text-muted);font-size:12px;font-family:'Space Mono',monospace;margin-top:10px;}
+
+  /* ANAGRAM */
+  .scramble{
+    font-family:'Space Mono',monospace;
+    font-size:30px;
+    letter-spacing:0.12em;
+    color:var(--accent-amber);
+    margin:6px 0 16px;
+  }
+  .anagram-input-row{display:flex;gap:10px;flex-wrap:wrap;}
+  input[type=text]{
+    background:var(--bg-deep);
+    border:1px solid var(--line);
+    color:var(--text-cream);
+    border-radius:9px;
+    padding:11px 14px;
+    font-size:15px;
+    font-family:'Inter',sans-serif;
+    flex:1;
+    min-width:160px;
+  }
+  input[type=text]:focus{outline:none;border-color:var(--accent-amber);}
+  .anagram-feedback{margin-top:12px;font-size:14px;min-height:20px;}
+  .feedback-good{color:var(--accent-sage);}
+  .feedback-bad{color:var(--accent-rose);}
+
+  /* MEMORY GAME */
+  .memory-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+    margin-top:6px;
+  }
+  .mcard{
+    aspect-ratio:1;
+    background:var(--bg-deep);
+    border:1px solid var(--line);
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:26px;
+    cursor:pointer;
+    user-select:none;
+    transition:transform .2s ease, background .2s ease;
+  }
+  .mcard.flipped, .mcard.matched{background:var(--bg-panel-2);border-color:var(--accent-amber);}
+  .mcard.matched{opacity:0.55;cursor:default;}
+  .memory-stats{
+    display:flex;justify-content:space-between;flex-wrap:wrap;
+    gap:8px 16px;
+    font-family:'Space Mono',monospace;
+    font-size:12px;color:var(--text-muted);
+    margin-top:14px;
+  }
+
+  /* WARMTH GENERATOR */
+  .warmth-box{text-align:center;}
+  .warmth-msg{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:19px;
+    line-height:1.55;
+    color:var(--text-cream);
+    min-height:80px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:0 10px;
+  }
+
+  footer{
+    text-align:center;
+    padding:44px 0 60px;
+    color:var(--text-muted);
+    font-size:13px;
+  }
+  footer .heart{color:var(--accent-rose);}
+
+  /* COMPLETION OVERLAY */
+  .overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(10,18,19,0.82);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    z-index:50;
+    animation:fadeIn .4s ease;
+  }
+  .overlay.show{display:flex;}
+  @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+  .overlay-card{
+    background:linear-gradient(180deg, var(--bg-panel), var(--bg-panel-2));
+    border:1px solid var(--accent-amber);
+    border-radius:18px;
+    padding:44px 34px;
+    max-width:420px;
+    text-align:center;
+    position:relative;
+    box-shadow:0 0 60px rgba(240,168,96,0.25);
+    animation:popIn .5s cubic-bezier(.2,1.4,.4,1);
+  }
+  @keyframes popIn{from{transform:scale(0.85);opacity:0;}to{transform:scale(1);opacity:1;}}
+  .overlay-emoji{font-size:44px;margin-bottom:6px;}
+  .overlay-card h3{
+    font-size:26px;
+    color:var(--accent-amber);
+    margin-bottom:12px;
+  }
+  .overlay-card p{
+    color:var(--text-cream);
+    line-height:1.6;
+    font-size:15px;
+    margin:0 0 22px;
+  }
+  .overlay-close{
+    position:absolute;
+    top:14px;right:16px;
+    background:none;
+    border:none;
+    color:var(--text-muted);
+    font-size:20px;
+    cursor:pointer;
+    padding:4px 8px;
+  }
+  .overlay-close:hover{color:var(--text-cream);}
+
+  @media (max-width:480px){
+    .memory-grid{grid-template-columns:repeat(4,1fr);gap:7px;}
+    .mcard{font-size:20px;}
+    .card{padding:18px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="label">персональная тумбочка · для тебя</div>
+    <div class="lamp">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="50" cy="94" rx="26" ry="4" fill="#0f1b1c"/>
+        <rect x="47" y="55" width="6" height="34" rx="2" fill="#3a5a58"/>
+        <path d="M20 40 L80 40 L66 6 L34 6 Z" fill="#f0a860" opacity="0.95"/>
+        <path d="M20 40 L80 40 L66 6 L34 6 Z" fill="none" stroke="#c98a4f" stroke-width="1.5"/>
+        <ellipse cx="50" cy="55" rx="30" ry="6" fill="#f0a860" opacity="0.18"/>
+      </svg>
+    </div>
+    <h1>Пока ты болеешь —<br><em>полежи здесь немного.</em></h1>
+    <p>Небольшая тумбочка вещей, чтобы скоротать время: загадки, игры и немного тепла. Ум пусть работает, а тело — отдыхает.</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <!-- SCHOOL TASKS -->
+  <section id="riddles">
+    <div class="section-head">
+      <span class="label">01 · разминка для ума</span>
+      <h2>Простые задания из школы</h2>
+      <p class="sub">Ничего сложного — как на переменке, чтобы мозг не расслаблялся совсем.</p>
+    </div>
+    <div class="card">
+      <div class="riddle-text" id="riddleText"></div>
+      <div class="riddle-answer" id="riddleAnswer"></div>
+      <div class="task-note" id="taskNote">❗ Обязательно посмотри правильный ответ — иначе задание не засчитается</div>
+      <div class="row-actions">
+        <button class="btn-amber" id="showAnswerBtn">Показать ответ</button>
+        <button class="btn-ghost" id="nextRiddleBtn">Следующее задание</button>
+      </div>
+      <div class="riddle-count" id="riddleCount"></div>
+      <div class="riddle-answer" id="riddlesComplete">Умница! Все задания решены 💛</div>
+    </div>
+  </section>
+
+  <!-- ANAGRAM -->
+  <section id="anagram">
+    <div class="section-head">
+      <span class="label">02 · игра в слова</span>
+      <h2>Собери комплимент</h2>
+      <p class="sub">Буквы рассыпались по одеялу — собери слово и прочти его о себе.</p>
+    </div>
+    <div class="card">
+      <div class="scramble" id="scrambleWord"></div>
+      <div class="anagram-input-row">
+        <input type="text" id="anagramInput" placeholder="твой ответ..." autocomplete="off">
+        <button class="btn-amber" id="checkAnagramBtn">Проверить</button>
+      </div>
+      <div class="anagram-feedback" id="anagramFeedback"></div>
+      <div class="riddle-answer" id="anagramComplete">Ты молодец! Все слова собраны 💛</div>
+      <div class="row-actions">
+        <button class="btn-ghost" id="hintBtn">Подсказка</button>
+        <button class="btn-ghost" id="nextWordBtn">Другое слово</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEMORY GAME -->
+  <section id="memory">
+    <div class="section-head">
+      <span class="label">03 · игра на память</span>
+      <h2>Найди пары</h2>
+      <p class="sub">Классика для тренировки внимания — без беготни, лёжа можно.</p>
+    </div>
+    <div class="card">
+      <div class="memory-grid" id="memoryGrid"></div>
+      <div class="memory-stats">
+        <span id="memoryMoves" style="white-space:nowrap;">Ходы: 0</span>
+        <span id="memoryPairs" style="white-space:nowrap;">Пары: 0 / 6</span>
+        <button class="btn-ghost" id="resetMemoryBtn" style="margin-left:auto;">Заново</button>
+      </div>
+      <div class="riddle-answer" id="memoryComplete">Отлично! Все пары найдены 💛</div>
+    </div>
+  </section>
+
+  <!-- WARMTH GENERATOR -->
+  <section id="warmth">
+    <div class="section-head">
+      <span class="label">04 · порция тепла</span>
+      <h2>На чёрный день (и на светлый тоже)</h2>
+      <p class="sub">Жми кнопку каждый раз, когда хочется, чтобы кто-то сказал доброе слово.</p>
+    </div>
+    <div class="card warmth-box">
+      <div class="warmth-msg" id="warmthMsg">Нажми кнопку — и получишь немного тепла.</div>
+      <button class="btn-amber" id="warmthBtn">Дай мне тепла</button>
+      <div class="riddle-count" id="warmthCount">Открыто: 0 / 5</div>
+      <div class="riddle-answer" id="warmthComplete">Ты молодец, что заботишься о себе 💛</div>
+    </div>
+  </section>
+
+  <footer>
+    Выздоравливай скорее — тебя тут ждут <span class="heart">♥</span>
+  </footer>
+</div>
+
+<div class="overlay" id="completionOverlay">
+  <div class="overlay-card">
+    <button class="overlay-close" id="overlayCloseBtn">✕</button>
+    <div class="overlay-emoji">🌸</div>
+    <h3>Ты прошла всё!</h3>
+    <p>Ты прошла через всё — выздоравливай скорее, тебя ждут и очень любят!</p>
+    <button class="btn-amber" id="overlayOkBtn">Спасибо, я справлюсь 💛</button>
+  </div>
+</div>
+
+<script>
+/* ---------- shared progress (tracks the 4 activities, no visual) ---------- */
+let progress = 0;
+const totalMilestones = 4;
+function bumpProgress(){
+  if(progress < totalMilestones){
+    progress++;
+    if(progress === totalMilestones){
+      setTimeout(showCompletion, 500);
+    }
+  }
+}
+function showCompletion(){
+  document.getElementById('completionOverlay').classList.add('show');
+}
+function hideCompletion(){
+  document.getElementById('completionOverlay').classList.remove('show');
+}
+document.getElementById('overlayCloseBtn').onclick = hideCompletion;
+document.getElementById('overlayOkBtn').onclick = hideCompletion;
+
+/* ---------- SCHOOL TASKS ---------- */
+const riddles = [
+  {q:"7 × 8 = ?", a:"56."},
+  {q:"Как пишется: «в течени... года» — «е» или «и»?", a:"«В течение года» — пишется «е»."},
+  {q:"Столица Франции?", a:"Париж."},
+  {q:"Продолжи ряд: 2, 4, 6, 8, ... ?", a:"10."},
+  {q:"«Жи-ши» пиши с какой буквой?", a:"С буквой «и»."},
+];
+let riddleIdx = -1;
+let riddleAnsweredOnce = false;
+let riddlesDone = new Set();
+function showRiddle(){
+  riddleIdx = (riddleIdx + 1) % riddles.length;
+  document.getElementById('riddleText').textContent = riddles[riddleIdx].q;
+  const ansEl = document.getElementById('riddleAnswer');
+  ansEl.textContent = "";
+  ansEl.classList.remove('show');
+  document.getElementById('riddleCount').textContent = `Загадка ${riddleIdx+1} из ${riddles.length}`;
+  const noteEl = document.getElementById('taskNote');
+  noteEl.style.display = riddlesDone.has(riddleIdx) ? 'none' : 'block';
+}
+document.getElementById('showAnswerBtn').onclick = ()=>{
+  const ansEl = document.getElementById('riddleAnswer');
+  ansEl.textContent = "Ответ: " + riddles[riddleIdx].a;
+  ansEl.classList.add('show');
+  document.getElementById('taskNote').style.display = 'none';
+  if(!riddlesDone.has(riddleIdx)){
+    riddlesDone.add(riddleIdx);
+    if(riddlesDone.size === riddles.length){
+      document.getElementById('riddlesComplete').classList.add('show');
+      bumpProgress();
+    }
+  }
+};
+document.getElementById('nextRiddleBtn').onclick = showRiddle;
+showRiddle();
+
+/* ---------- ANAGRAM ---------- */
+const words = [
+  "УМНИЦА","КРАСАВИЦА","СИЛЬНАЯ"
+];
+let currentWord = "";
+let solvedWords = new Set();
+let wordQueue = [];
+function refillWordQueue(){
+  wordQueue = words
+    .map((w, idx) => ({w, key: Math.random(), idx}))
+    .sort((a,b) => a.key - b.key);
+}
+function shuffleWord(word){
+  let letters = word.split('');
+  let scrambled;
+  do{
+    for(let i=letters.length-1;i>0;i--){
+      const j = Math.floor(Math.random()*(i+1));
+      [letters[i],letters[j]]=[letters[j],letters[i]];
+    }
+    scrambled = letters.join('');
+  } while(scrambled === word && word.length > 1);
+  return scrambled;
+}
+function newWord(){
+  if(wordQueue.length === 0) refillWordQueue();
+  currentWord = wordQueue.pop().w;
+  document.getElementById('scrambleWord').textContent = shuffleWord(currentWord);
+  document.getElementById('anagramInput').value = "";
+  const fb = document.getElementById('anagramFeedback');
+  fb.textContent = "";
+  fb.className = "anagram-feedback";
+}
+document.getElementById('checkAnagramBtn').onclick = ()=>{
+  const val = document.getElementById('anagramInput').value.trim().toUpperCase();
+  const fb = document.getElementById('anagramFeedback');
+  if(val === currentWord){
+    fb.textContent = "Точно! Слово собрано верно.";
+    fb.className = "anagram-feedback feedback-good";
+    solvedWords.add(currentWord);
+    if(solvedWords.size === words.length){
+      document.getElementById('anagramComplete').classList.add('show');
+      bumpProgress();
+    }
+  } else {
+    fb.textContent = "Пока не то — попробуй ещё раз.";
+    fb.className = "anagram-feedback feedback-bad";
+  }
+};
+document.getElementById('hintBtn').onclick = ()=>{
+  const fb = document.getElementById('anagramFeedback');
+  fb.textContent = "Подсказка: первая буква — «" + currentWord[0] + "», букв: " + currentWord.length;
+  fb.className = "anagram-feedback";
+};
+document.getElementById('nextWordBtn').onclick = newWord;
+newWord();
+
+/* ---------- MEMORY GAME ---------- */
+const emojiSet = ["🍵","📚","🧸","🌿","🕯️","🍯"];
+let memCards = [];
+let flipped = [];
+let matchedCount = 0;
+let moves = 0;
+let lockBoard = false;
+let memoryBonusGiven = false;
+
+function buildMemoryDeck(){
+  const deck = [...emojiSet, ...emojiSet]
+    .map(v => ({v, key: Math.random()}))
+    .sort((a,b)=>a.key-b.key)
+    .map(x=>x.v);
+  return deck;
+}
+function renderMemory(){
+  const grid = document.getElementById('memoryGrid');
+  grid.innerHTML = "";
+  memCards.forEach((emoji, idx)=>{
+    const el = document.createElement('div');
+    el.className = 'mcard';
+    el.dataset.idx = idx;
+    el.textContent = "❔";
+    el.onclick = ()=>flipCard(idx, el);
+    grid.appendChild(el);
+  });
+}
+function flipCard(idx, el){
+  if(lockBoard) return;
+  if(el.classList.contains('flipped') || el.classList.contains('matched')) return;
+  el.classList.add('flipped');
+  el.textContent = memCards[idx];
+  flipped.push({idx, el});
+  if(flipped.length === 2){
+    moves++;
+    document.getElementById('memoryMoves').textContent = "Ходы: " + moves;
+    lockBoard = true;
+    const [first, second] = flipped;
+    if(memCards[first.idx] === memCards[second.idx]){
+      first.el.classList.add('matched');
+      second.el.classList.add('matched');
+      matchedCount++;
+      document.getElementById('memoryPairs').textContent = `Пары: ${matchedCount} / ${emojiSet.length}`;
+      flipped = [];
+      lockBoard = false;
+      if(matchedCount === emojiSet.length && !memoryBonusGiven){
+        memoryBonusGiven = true;
+        document.getElementById('memoryComplete').classList.add('show');
+        bumpProgress();
+      }
+    } else {
+      setTimeout(()=>{
+        first.el.classList.remove('flipped');
+        second.el.classList.remove('flipped');
+        first.el.textContent = "❔";
+        second.el.textContent = "❔";
+        flipped = [];
+        lockBoard = false;
+      }, 800);
+    }
+  }
+}
+function resetMemory(){
+  memCards = buildMemoryDeck();
+  flipped = [];
+  matchedCount = 0;
+  moves = 0;
+  lockBoard = false;
+  document.getElementById('memoryMoves').textContent = "Ходы: 0";
+  document.getElementById('memoryPairs').textContent = `Пары: 0 / ${emojiSet.length}`;
+  renderMemory();
+}
+document.getElementById('resetMemoryBtn').onclick = resetMemory;
+resetMemory();
+
+/* ---------- WARMTH GENERATOR ---------- */
+const warmMessages = [
+  "Ты не обязана быть сильной каждую минуту — сегодня можно просто полежать.",
+  "Пока ты болеешь, мир подождёт. Ничего не сгорит, если ты отдохнёшь.",
+  "Твой организм сейчас занят важной работой — восстановлением. Дай ему время.",
+  "Можешь сегодня не мыть Алиске лапы. Так уж и быть",
+  "Разрешаю тебе ничего не делать сегодня. Прям ваще ниче."
+];
+let warmthQueue = [];
+let warmthSeen = new Set();
+let warmthBonusGiven = false;
+function refillWarmthQueue(){
+  warmthQueue = warmMessages
+    .map((msg, idx) => ({msg, key: Math.random(), idx}))
+    .sort((a,b) => a.key - b.key);
+}
+refillWarmthQueue();
+document.getElementById('warmthBtn').onclick = ()=>{
+  if(warmthQueue.length === 0) refillWarmthQueue();
+  const next = warmthQueue.pop();
+  document.getElementById('warmthMsg').textContent = next.msg;
+  warmthSeen.add(next.idx);
+  document.getElementById('warmthCount').textContent = `Открыто: ${warmthSeen.size} / ${warmMessages.length}`;
+  if(warmthSeen.size === warmMessages.length && !warmthBonusGiven){
+    warmthBonusGiven = true;
+    document.getElementById('warmthComplete').classList.add('show');
+    bumpProgress();
+  }
+};
+</script>
+</body>
+</html>
